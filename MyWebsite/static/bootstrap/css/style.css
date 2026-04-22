@@ -1,0 +1,172 @@
+/* ================= BASIC ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f9fa;
+    transition: all 0.3s;
+    margin: 0;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #212529;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000; /* ON TOP of header */
+    transition: width 0.3s;
+    overflow: hidden;
+    padding-top: 0;
+}
+
+.sidebar.minimized {
+    width: 80px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.sidebar a:hover {
+    background: #198754;
+}
+
+.sidebar a i {
+    margin-right: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.sidebar.minimized a span {
+    display: none;
+}
+
+.sidebar.minimized #burgerBtn {
+    display: none;
+}
+
+.sidebar.minimized #sidebarTitle {
+    text-align: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+.sidebar .date-time {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #adb5bd;
+    font-size: 14px;
+}
+
+/* ================= HEADER ================= */
+/* ================= HEADER ================= */
+.top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 63px;
+    background: #212529;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000; /* BELOW sidebar */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* header-title slides under sidebar */
+.top-header .header-title {
+    color: #fff;
+    position: relative;
+    font-weight: bold;
+    font-size: 1.25rem;
+    margin-left: 250px; /* INITIAL position, para visible agad */
+    transition: margin-left 0.3s;
+    z-index: 1500; /* ABOVE sidebar */
+}
+
+/* date-time stays at right */
+.top-header .date-time {
+    color: #6c757d;
+    font-size: 14px;
+    margin-left: auto; /* fixed sa right side */
+    position: relative;
+    z-index: 1500; /* visible sa ibabaw ng sidebar */
+}
+
+/* ================= CONTENT ================= */
+.content {
+    margin-left: 250px; /* initial full sidebar width */
+    margin-top: 60px;   /* below header */
+    padding: 20px;
+    transition: margin-left 0.3s;
+}
+
+.sidebar.minimized ~ .content {
+    margin-left: 80px;
+}
+
+/* ================= HERO IMAGE ================= */
+.hero-img {
+    display: block;
+    margin: 2rem auto;
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #198754;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(25,135,84,0.5);
+    cursor: pointer;
+}
+
+/* ================= CARDS ================= */
+.card {
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* ================= ACTIVE LINK ================= */
+.sidebar a.active {
+    background: #198754;
+    color: white;
+    border-left: 4px solid #ffc107;
+    font-weight: 600;
+}
+
+.sidebar a.active i {
+    color: white;
+}
+
+/* ================= PAGE TRANSITION ================= */
+.fade-enter { opacity: 0; transform: translateY(20px); }
+.fade-enter-active { opacity: 1; transform: translateY(0); transition: all 0.5s; }
+.fade-exit { opacity: 1; transform: translateY(0); }
+.fade-exit-active { opacity: 0; transform: translateY(-20px); transition: all 0.5s; }
+
+.content {
+    position: relative;
+    z-index: 1; /* siguraduhing mababa sa modal */
+}
+
+.modal {
+    z-index: 1055; /* default sa bootstrap 5 */
+}

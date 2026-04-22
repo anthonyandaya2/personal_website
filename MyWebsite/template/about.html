@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumpare Portfolio | About</title>
+<link href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/css/style.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/css/about.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+<!-- Header -->
+<header class="top-header d-flex align-items-center px-4">
+    <span class="header-title"><i class="bi bi-fire me-2"></i>Kumpare Portfolio</span>
+    <div class="date-time" id="dateTime"></div>
+</header>
+
+<!-- Sidebar -->
+<div class="sidebar shadow-sm" id="sidebar">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <span class="text-white fw-bold fs-5" id="sidebarTitle"><i class="bi bi-fire me-1"></i>Kumpare</span>
+        <button class="btn btn-sm btn-outline-light" id="burgerBtn"><i class="bi bi-list"></i></button>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">
+        <i class="bi bi-house-door-fill"></i> <span>Home</span>
+    </a>
+    <a href="{{ url_for('about') }}" class="{% if request.path == '/about' %}active{% endif %}">
+        <i class="bi bi-person-fill"></i> <span>About</span>
+    </a>
+    <a href="{{ url_for('projects') }}" class="{% if request.path == '/projects' %}active{% endif %}">
+        <i class="bi bi-briefcase-fill"></i> <span>Projects</span>
+    </a>
+    <a href="{{ url_for('contact') }}" class="{% if request.path == '/contact' %}active{% endif %}">
+        <i class="bi bi-envelope-fill"></i> <span>Contact</span>
+    </a>
+    <a href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+        <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+    </a>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <div id="pageContent">
+        <!-- ABOUT HERO SECTION -->
+        <section class="about-hero">
+            <div class="row align-items-center g-5">
+                <div class="col-md-6 order-md-2">
+                    <div class="hero-img-wrapper text-center">
+                        <img src="{{ url_for('static', filename='ilearnu.jpg') }}" class="hero-img shadow" alt="Kumpare Portfolio">
+                        <div class="floating-icon" style="bottom: 10px; right: 20px;">
+                            <i class="bi bi-code-slash fs-1 text-success" style="opacity: 0.6;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 order-md-1">
+                    <div class="greeting-badge">
+                        <i class="bi bi-person-badge me-1"></i> Get to know me
+                    </div>
+                    <h1 class="about-title">
+                        👤 About <span style="background: linear-gradient(135deg, #198754, #0f5c3a); background-clip: text; -webkit-background-clip: text; color: transparent;">Kumpare</span>
+                    </h1>
+                    <p class="about-text">
+                        Hello! Ako si <strong class="highlight-text">Kumpare</strong>, isang passionate developer na mahilig gumawa ng 
+                        <strong class="highlight-text">modern websites at systems</strong>. I specialize in turning complex ideas into 
+                        elegant, functional, and user-friendly digital solutions.
+                    </p>
+                    <p class="about-text">
+                        With expertise in both <strong class="highlight-text">frontend and backend technologies</strong>, I build 
+                        complete web applications from concept to deployment. My goal is to create impactful digital experiences 
+                        that solve real-world problems.
+                    </p>
+                    <div class="mt-4">
+                        <a href="{{ url_for('projects') }}" class="btn btn-success btn-success-custom btn-custom">
+                            <i class="bi bi-briefcase-fill me-2"></i>View My Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONAL INFORMATION CARDS -->
+        <section class="container mb-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">
+                    <i class="bi bi-info-circle me-2"></i>Quick Facts
+                </h2>
+                <p class="text-muted" style="font-size: 1.1rem;">Everything you need to know about me</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <h5>Location</h5>
+                        <p>Based in the Philippines, working remotely with clients worldwide.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="bi bi-calendar-heart-fill"></i>
+                        </div>
+                        <h5>Experience</h5>
+                        <p>5+ years of professional web development experience.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="bi bi-cup-hot-fill"></i>
+                        </div>
+                        <h5>Work Style</h5>
+                        <p>Clean code, attention to detail, and meeting deadlines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SHOWCASE -->
+        <section class="container mb-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">
+                    <i class="bi bi-code-square me-2"></i>Tech Stack
+                </h2>
+                <p class="text-muted" style="font-size: 1.1rem;">Technologies I work with daily</p>
+            </div>
+            <div class="text-center">
+                <span class="skill-tag"><i class="bi bi-filetype-html me-1"></i> HTML5</span>
+                <span class="skill-tag"><i class="bi bi-filetype-css me-1"></i> CSS3</span>
+                <span class="skill-tag"><i class="bi bi-bootstrap me-1"></i> Bootstrap 5</span>
+                <span class="skill-tag"><i class="bi bi-filetype-js me-1"></i> JavaScript</span>
+                <span class="skill-tag"><i class="bi bi-filetype-py me-1"></i> Python</span>
+                <span class="skill-tag"><i class="bi bi-flask me-1"></i> Flask</span>
+                <span class="skill-tag"><i class="bi bi-database me-1"></i> MySQL</span>
+                <span class="skill-tag"><i class="bi bi-git me-1"></i> Git</span>
+                <span class="skill-tag"><i class="bi bi-filetype-json me-1"></i> REST APIs</span>
+            </div>
+        </section>
+
+        <!-- JOURNEY TIMELINE -->
+        <section class="journey-section">
+            <div class="text-center mb-4">
+                <h2 class="section-title">
+                    <i class="bi bi-clock-history me-2"></i>My Journey
+                </h2>
+                <p class="text-muted">Milestones along the way</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2020</div>
+                <div class="timeline-content">
+                    <h5>Started Web Development</h5>
+                    <p>Began learning HTML, CSS, and JavaScript. Built first personal website.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2021</div>
+                <div class="timeline-content">
+                    <h5>Mastered Backend</h5>
+                    <p>Learned Python, Flask, and database management. Built first full-stack CRUD app.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2022</div>
+                <div class="timeline-content">
+                    <h5>Freelance Success</h5>
+                    <p>Started freelancing and completed 10+ client projects with great feedback.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2024</div>
+                <div class="timeline-content">
+                    <h5>Professional Growth</h5>
+                    <p>Expanded skills in modern frameworks, APIs, and scalable system architecture.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="logoutModalLabel">
+            <i class="bi bi-box-arrow-right text-danger me-2"></i>Confirm Logout
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-question-circle-fill fs-1 text-warning mb-3 d-block"></i>
+        <p class="mb-0 fs-5">Sigurado ka bang gusto mong mag-logout?</p>
+        <p class="text-muted small">You'll need to login again to access your account.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger px-4">
+            <i class="bi bi-check-circle me-1"></i>Yes, Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/js/web.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/js/about.js') }}"></script>
+
+</body>
+</html>

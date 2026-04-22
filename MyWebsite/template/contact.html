@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumpare Portfolio | Contact</title>
+<link href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/css/style.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/css/contact.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+<!-- Header -->
+<header class="top-header d-flex align-items-center px-4">
+    <span class="header-title"><i class="bi bi-fire me-2"></i>Kumpare Portfolio</span>
+    <div class="date-time" id="dateTime"></div>
+</header>
+
+<!-- Sidebar -->
+<div class="sidebar shadow-sm" id="sidebar">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <span class="text-white fw-bold fs-5" id="sidebarTitle"><i class="bi bi-fire me-1"></i>Kumpare</span>
+        <button class="btn btn-sm btn-outline-light" id="burgerBtn"><i class="bi bi-list"></i></button>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">
+        <i class="bi bi-house-door-fill"></i> <span>Home</span>
+    </a>
+    <a href="{{ url_for('about') }}" class="{% if request.path == '/about' %}active{% endif %}">
+        <i class="bi bi-person-fill"></i> <span>About</span>
+    </a>
+    <a href="{{ url_for('projects') }}" class="{% if request.path == '/projects' %}active{% endif %}">
+        <i class="bi bi-briefcase-fill"></i> <span>Projects</span>
+    </a>
+    <a href="{{ url_for('contact') }}" class="{% if request.path == '/contact' %}active{% endif %}">
+        <i class="bi bi-envelope-fill"></i> <span>Contact</span>
+    </a>
+    <a href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+        <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+    </a>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <div id="pageContent">
+        <!-- CONTACT HERO SECTION -->
+        <section class="contact-hero">
+            <div class="text-center">
+                <div class="greeting-badge d-inline-block">
+                    <i class="bi bi-chat-dots me-1"></i> Let's Connect
+                </div>
+                <h1 class="contact-title">
+                    📞 Get in <span style="background: linear-gradient(135deg, #198754, #0f5c3a); background-clip: text; -webkit-background-clip: text; color: transparent;">Touch</span>
+                </h1>
+                <p class="contact-subtitle mx-auto" style="max-width: 600px;">
+                    Have a project in mind? Want to collaborate? I'd love to hear from you! 
+                    Reach out through any of the channels below.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT INFORMATION CARDS -->
+        <section class="container mb-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon-wrapper">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <h5>Email Me</h5>
+                        <p>For business inquiries and collaborations</p>
+                        <a href="mailto:anthonythomasandaya2@gmail.com">
+                            anthonythomasandaya2@gmail.com
+                            <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon-wrapper">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <h5>Call or SMS</h5>
+                        <p>Available for calls Mon-Fri, 9AM-6PM</p>
+                        <a href="tel:+639274204599">
+                            +63 927 420 4599
+                            <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon-wrapper">
+                            <i class="bi bi-facebook"></i>
+                        </div>
+                        <h5>Social Media</h5>
+                        <p>Connect with me on Facebook</p>
+                        <a href="https://www.facebook.com/anthony.thomas.andaya/" target="_blank">
+                            facebook.com/profile
+                            <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT FORM SECTION -->
+        <section class="form-section">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5">
+                    <div class="text-center text-lg-start">
+                        <i class="bi bi-chat-heart-fill fs-1 text-success mb-3 d-block"></i>
+                        <h2 class="form-title">Send a Message</h2>
+                        <p class="text-muted" style="line-height: 1.6;">
+                            I'm always excited to hear about new projects and opportunities. 
+                            Whether you have a question or just want to say hello, feel free to drop me a message!
+                        </p>
+                        <div class="social-links mt-4">
+                            <a href="https://www.facebook.com/anthony.thomas.andaya/" target="_blank" class="social-link">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <form action="#" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">Your Name</label>
+                            <input type="text" class="form-control form-control-custom" id="name" name="name" placeholder="Juan Dela Cruz" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <input type="email" class="form-control form-control-custom" id="email" name="email" placeholder="hello@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label fw-semibold">Subject</label>
+                            <input type="text" class="form-control form-control-custom" id="subject" name="subject" placeholder="Project Inquiry / Collaboration" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label fw-semibold">Message</label>
+                            <textarea class="form-control form-control-custom" id="message" name="message" placeholder="Tell me about your project or ask me anything..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-success-custom btn-custom">
+                            <i class="bi bi-send-fill me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUSINESS HOURS SECTION -->
+        <section class="container mt-4 mb-3">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="text-center p-4">
+                        <i class="bi bi-clock-history text-success fs-2 mb-2 d-block"></i>
+                        <h6 class="fw-bold text-dark">Response Time: Within 24 hours</h6>
+                        <p class="text-muted small mb-0">Monday - Friday, 9:00 AM - 6:00 PM (PHT)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="logoutModalLabel">
+            <i class="bi bi-box-arrow-right text-danger me-2"></i>Confirm Logout
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-question-circle-fill fs-1 text-warning mb-3 d-block"></i>
+        <p class="mb-0 fs-5">Sigurado ka bang gusto mong mag-logout?</p>
+        <p class="text-muted small">You'll need to login again to access your account.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger px-4">
+            <i class="bi bi-check-circle me-1"></i>Yes, Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/js/web.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/js/contact.js') }}"></script>
+
+
+</body>
+</html>

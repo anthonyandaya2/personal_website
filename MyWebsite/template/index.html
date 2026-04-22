@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumpare Portfolio | Home</title>
+<link href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/css/style.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap/css/index.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+<!-- Header -->
+<header class="top-header d-flex align-items-center px-4">
+    <span class="header-title"><i class="bi bi-fire me-2"></i>Kumpare Portfolio</span>
+    <div class="date-time" id="dateTime"></div>
+</header>
+
+<!-- Sidebar -->
+<div class="sidebar shadow-sm" id="sidebar">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <span class="text-white fw-bold fs-5" id="sidebarTitle"><i class="bi bi-fire me-1"></i>Kumpare</span>
+        <button class="btn btn-sm btn-outline-light" id="burgerBtn"><i class="bi bi-list"></i></button>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">
+        <i class="bi bi-house-door-fill"></i> <span>Home</span>
+    </a>
+    <a href="{{ url_for('about') }}" class="{% if request.path == '/about' %}active{% endif %}">
+        <i class="bi bi-person-fill"></i> <span>About</span>
+    </a>
+    <a href="{{ url_for('projects') }}" class="{% if request.path == '/projects' %}active{% endif %}">
+        <i class="bi bi-briefcase-fill"></i> <span>Projects</span>
+    </a>
+    <a href="{{ url_for('contact') }}" class="{% if request.path == '/contact' %}active{% endif %}">
+        <i class="bi bi-envelope-fill"></i> <span>Contact</span>
+    </a>
+    <a href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+        <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+    </a>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <div id="pageContent">
+        <!-- ENHANCED HERO SECTION -->
+        <section class="hero-modern">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6">
+                    <div class="greeting-badge">
+                        <i class="bi bi-hand-index-thumb me-1"></i> Welcome to my creative space
+                    </div>
+                    <h1 class="hero-title">
+                        Yo! Ako si Kumpare 😎
+                    </h1>
+                    <p class="hero-subtitle">
+                        Developer na gumagawa ng modern websites at systems gamit ang Bootstrap 5, Flask, at cutting-edge technologies. 
+                        Turning complex ideas into elegant digital solutions.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{{ url_for('projects') }}" class="btn btn-success btn-success-custom btn-custom">
+                            <i class="bi bi-grid-3x3-gap-fill me-2"></i>Explore Projects
+                        </a>
+                        <a href="{{ url_for('contact') }}" class="btn btn-outline-custom btn-custom">
+                            <i class="bi bi-chat-dots me-2"></i>Let's Connect
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <div class="hero-img-wrapper">
+                        <img src="{{ url_for('static', filename='ilearnu.jpg') }}" class="hero-img shadow" alt="Kumpare Portfolio">
+                        <div class="floating-icon" style="bottom: 10px; right: 20px;">
+                            <i class="bi bi-code-slash fs-1 text-success" style="opacity: 0.6;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENHANCED SKILLS SECTION -->
+        <section class="container mb-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">
+                    <i class="bi bi-cpu me-2"></i>Tech Arsenal
+                </h2>
+                <p class="text-muted" style="font-size: 1.1rem;">Tools & technologies I master to build amazing digital experiences</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="skill-card-premium">
+                        <div class="skill-icon-wrapper">
+                            <i class="bi bi-browser-chrome"></i>
+                        </div>
+                        <h5>Frontend Development</h5>
+                        <p>HTML5, CSS3, Bootstrap 5, JavaScript, responsive design, animations, and modern UI/UX principles.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="skill-card-premium">
+                        <div class="skill-icon-wrapper">
+                            <i class="bi bi-server"></i>
+                        </div>
+                        <h5>Backend Engineering</h5>
+                        <p>Python, Flask, RESTful APIs, JWT authentication, MySQL, PostgreSQL, and database optimization.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="skill-card-premium">
+                        <div class="skill-icon-wrapper">
+                            <i class="bi bi-kanban"></i>
+                        </div>
+                        <h5>Full-Stack Systems</h5>
+                        <p>Complete CRUD operations, admin dashboards, real-time features, and scalable architecture design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS SECTION - NEW -->
+        <section class="stats-section">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Completed Projects</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support Available</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal - IMPROVED -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="logoutModalLabel">
+            <i class="bi bi-box-arrow-right text-danger me-2"></i>Confirm Logout
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-question-circle-fill fs-1 text-warning mb-3 d-block"></i>
+        <p class="mb-0 fs-5">Sigurado ka bang gusto mong mag-logout?</p>
+        <p class="text-muted small">You'll need to login again to access your account.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger px-4">
+            <i class="bi bi-check-circle me-1"></i>Yes, Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/js/web.js') }}"></script>
+<script src="{{ url_for('static', filename='bootstrap/js/index.js') }}"></script>
+
+</body>
+</html>
